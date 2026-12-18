@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pip · Communication board</title>
+  <meta name="theme-color" content="#11685a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="fflate.js"></script>
+  <script defer src="obf.js"></script>
+  <script defer src="board.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z M16 8q4 4 0 8 M19 4q7 8 0 16"/></symbol>
+    <symbol id="erase" viewBox="0 0 24 24"><path d="M9 5h12v14H9l-7-7z M12 10l4 4m0-4-4 4"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7m4-7v7"/></symbol>
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="M4 16 17 3l4 4-13 13-5 1z M14 6l4 4"/></symbol>
+    <symbol id="boardsIcon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="keys" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1 M6 12h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1 M8 15h8"/></symbol>
+  </svg>
+  <main>
+    <header class="composer">
+      <div class="message">
+        <h1><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#11685a" d="M3 18C3-3 37-3 37 18Q37 35 17 34L6 39 8 30Q3 26 3 18"/><path stroke="white" stroke-linecap="round" stroke-width="3" fill="none" d="M14 14v2m12-2v2m-12 6q6 7 12 0"/></svg>Pip</h1>
+        <textarea dir="auto" id="sentence" rows="1" aria-label="Your message" placeholder="Type or tap a tile" autocomplete="off"></textarea>
+        <button id="speak" class="primary" disabled><svg aria-hidden="true"><use href="#sound"/></svg><span>Speak</span></button>
+        <button id="undo" disabled><svg aria-hidden="true"><use href="#erase"/></svg>Undo</button>
+        <button id="clear" disabled><svg aria-hidden="true"><use href="#trash"/></svg>Clear</button>
+        <button id="type"><svg aria-hidden="true"><use href="#keys"/></svg>Type</button>
+        <button id="library"><svg aria-hidden="true"><use href="#boardsIcon"/></svg>Boards</button>
+        <button id="edit" aria-pressed="false"><svg aria-hidden="true"><use href="#pencil"/></svg><span>Edit</span></button>
+        <button id="voice"><svg aria-hidden="true"><use href="#sound"/></svg><span id="voiceLabel">Voice</span></button>
+        <button id="awake" aria-pressed="false" aria-label="Keep screen awake">
+          <span id="wakeStatus" role="status">Awake: off</span><span id="offline" role="status">Checking…</span>
+        </button>
+      </div>
+      <div id="notice" role="status"></div>
+    </header>
+    <p id="hint" hidden>Choose a tile to edit. To finish, tap Done, tap outside the tiles, or press Escape.</p>
+    <section id="core" class="grid" aria-label="Core words"></section>
+    <nav aria-label="Topics"></nav>
+    <div id="links" hidden><button id="home">Home</button><button id="back">← Back</button><strong id="boardName" dir="auto"></strong></div>
+    <section id="topic" class="grid"></section>
+  </main>
+  <dialog id="libraryDialog" aria-labelledby="libraryTitle">
+    <h2 id="libraryTitle">Boards</h2>
+    <button id="starter">Pip starter board</button>
+    <div id="saved" hidden><button id="reopen"></button> <a id="download">Download original</a></div>
+    <section id="exports" aria-labelledby="exportTitle">
+      <h3 id="exportTitle">Export Pip boards</h3>
+      <button id="exportBoard"></button>
+      <button id="exportAll">All linked categories (.obz)</button>
+      <small>Includes core words, symbols, and your edits. Speech uses the receiving app’s voice.</small>
+      <div id="exportStatus" role="status"></div>
+    </section>
+    <label>Import a board or board set<input id="file" type="file" accept=".obf,.obz,application/zip,application/json"></label>
+    <small>Choose a CoughDrop .obf or .obz download. Only the latest import is stored here. Keep your original file. External images, recorded audio and custom commands aren’t loaded.</small>
+    <p id="importStatus" role="status"></p>
+    <footer><button class="cancel">Close</button></footer>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editorTitle">
+    <form>
+      <h2 id="editorTitle">Edit tile</h2>
+      <label>Symbol or emoji<input id="symbol" maxlength="16" autocomplete="off"></label>
+      <label>Word or phrase<input id="label" required maxlength="70" autocomplete="off"></label>
+      <footer><button type="button" id="reset">Use original</button><button type="button" class="cancel">Cancel</button><button class="primary">Save</button></footer>
+    </form>
+  </dialog>
+  <dialog id="typing" aria-labelledby="typeTitle">
+    <form>
+      <h2 id="typeTitle">Add to message</h2>
+      <label>Word or phrase<input required id="words" autocomplete="off" maxlength="300"></label>
+      <footer><button type="button" class="cancel">Cancel</button><button class="primary">Add</button></footer>
+    </form>
+  </dialog>
+  <dialog id="settings" aria-labelledby="voiceTitle">
+    <form>
+      <h2 id="voiceTitle">Voice & language</h2>
+      <label><span id="languageTitle">Board language</span><select id="language"></select></label>
+      <label>Voice<select id="voices"></select></label>
+      <small>Language overrides apply to this board. Choose a matching voice installed on your device for offline use. Online voices may send text to a speech service.</small>
+      <label>Speed<select id="rate"><option value="0.7">0.7×</option><option value="1">1×</option><option value="1.25">1.25× (default)</option><option value="1.5">1.5×</option></select></label>
+      <label><input type="checkbox" id="echo">Speak each selection</label>
+      <footer><button type="button" class="cancel">Cancel</button><button class="primary">Save</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "pip-aac",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test *.test.js",
+    "audio": "mkdir -p dist && node make-audio.js",
+    "build": "mkdir -p dist && cp index.html style.css app.js board.js obf.js sw.js manifest.webmanifest icon-*.png dist/ && cp node_modules/fflate/umd/index.js dist/fflate.js && cp node_modules/fflate/LICENSE dist/fflate-LICENSE.txt && cp audio/*.json dist/ && for file in dist/tiles.json dist/tiles-zh-HK.json dist/tiles-es-MX.json; do test -f $file || echo '{}' > $file; done",
+    "start": "npm run build && python3 -m http.server 8741 --bind 127.0.0.1 --directory dist"
+  },
+  "dependencies": { "fflate": "0.8.3" }
+}

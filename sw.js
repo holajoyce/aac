@@ -1,5 +1,5 @@
 const prefix = `pip:${self.registration.scope}:`;
-const cacheName = prefix + '24';
+const cacheName = prefix + '25';
 const assets = ['./', 'index.html', 'style.css', 'app.js', 'obf.js', 'fflate.js', 'board.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'tiles.json', 'tiles-es-MX.json', 'tiles-zh-HK.json'];
 self.addEventListener('install', event => {

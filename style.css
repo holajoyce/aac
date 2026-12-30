@@ -1,8 +1,11 @@
 :root { font: 100%/1.35 system-ui,sans-serif; color: #172f35; background: #f5f6f1; --green: #11685a; --gap: clamp(6px,1vw,14px) }
 * { box-sizing: border-box }
 [hidden], .symbols { display:none !important }
-body,h1,h2 { margin:0 }
-main { display:flex; flex-direction:column; min-height:100vh; min-height:100dvh; padding:0 var(--gap) var(--gap) }
+html, body { height:100%; overflow:hidden; overscroll-behavior:none; touch-action:manipulation }
+body { position:fixed; inset:0; margin:0; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; -webkit-text-size-adjust:100% }
+h1,h2 { margin:0 }
+input, textarea { user-select:text; -webkit-user-select:text }
+main { display:flex; flex-direction:column; height:100vh; height:100dvh; min-height:0; overflow:hidden; padding:0 var(--gap) var(--gap) }
 h1, .message, nav, footer, #links { display:flex; align-items:center; gap:var(--gap) }
 h1 { font-size:1.4rem; letter-spacing:-.06em; gap:4px; margin:0 8px }
 h1 svg { width:32px }
@@ -18,12 +21,12 @@ button:active:not(:disabled) { transform:scale(.97); filter:brightness(.92) }
 .composer { position:sticky; top:0; z-index:1; background:#f5f6f1; padding:7px 0 10px }
 .message { gap:6px }
 .message button { min-height:52px; min-width:54px; padding:4px 9px; flex-direction:column; gap:1px; font-size:.8rem; border-radius:12px }
-#sentence { flex:1; min-width:0; min-height:52px; max-height:100px; field-sizing:content; resize:none; overflow:auto; background:white; border:1px solid #cbd7d1; border-radius:12px; font-size:clamp(1.2rem,2vw,1.6rem); font-weight:650; padding:8px 12px }
+#sentence { flex:1; min-width:0; min-height:52px; max-height:100px; field-sizing:content; resize:none; overflow:auto; touch-action:pan-y; overscroll-behavior:contain; background:white; border:1px solid #cbd7d1; border-radius:12px; font-size:clamp(1.2rem,2vw,1.6rem); font-weight:650; padding:8px 12px }
 #sentence::placeholder { color:#61716f; font-size:1.1rem; font-weight:450 }
 #speak { flex-direction:row; font-size:1.1rem; gap:7px; min-width:106px }
 #speak:disabled { background:#e1eee9; color:#41645e; border-color:#c3dbd0 }
 #notice:not(:empty), #hint, #importStatus:not(:empty) { padding:10px; background:#fff0cf; color:#643f12; border-radius:8px; margin:8px 0 }
-.grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); grid-auto-rows:1fr; gap:var(--gap); flex:2 0 0px; min-height:min-content }
+.grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); grid-auto-rows:1fr; gap:var(--gap); flex:2 0 0px; min-height:0 }
 #topic:not(.imported):has(> :nth-child(8):last-child) { grid-template-columns:repeat(4,minmax(0,1fr)) }
 .grid button { min-width:0; padding:8px 4px; min-height:72px; flex-direction:column; border-radius:18px; box-shadow:0 3px 0 #213c3517; font-size:clamp(1.05rem,1.7vw,1.45rem); font-weight:650; line-height:1.18 }
 .grid:not(.imported) span { font-size:clamp(2.1rem,8vmin,7rem) }
@@ -38,14 +41,14 @@ nav button { flex:1; background:#e6ece8; border-color:transparent; padding:9px 6
 nav button span { font-size:1.75rem; line-height:1.15 }
 @media(max-width:900px) { nav button { flex-direction:column; gap:3px; padding:6px 3px } }
 #links strong { font-size:1.2rem; overflow-wrap:anywhere }
-.imported { grid-template-columns:repeat(var(--cols),minmax(70px,1fr)); overflow:auto; padding:5px }
+.imported { grid-template-columns:repeat(var(--cols),minmax(70px,1fr)); overflow:auto; -webkit-overflow-scrolling:touch; touch-action:pan-x pan-y; padding:5px }
 .imported img { width:90%; flex:1 0 54px; height:54px; object-fit:contain }
 .imported span { background:#fffffff2; border-radius:6px; padding:2px 5px; max-width:100% }
 .message #awake { gap:3px; font-size:.75rem; min-width:82px; padding:3px; white-space:nowrap }
 #offline { font-size:.7rem; font-weight:500 }
 #voiceLabel { white-space:nowrap }
 nav:lang(es) button { font-size:clamp(.8rem,1.35vw,1rem) }
-dialog { width:min(94vw,460px); padding:24px; color:inherit; border:none; border-radius:24px }
+dialog { width:min(94vw,460px); max-height:92dvh; overflow:auto; overscroll-behavior:contain; touch-action:pan-y; padding:24px; color:inherit; border:none; border-radius:24px }
 dialog::backdrop { background:#142e35a6 }
 label { display:block; margin:18px 0 8px; font-weight:600 }
 input,select { border:1px solid #93aca4; background:white; padding:10px; margin-top:6px; border-radius:10px; width:100%; min-height:46px }

@@ -1,4 +1,13 @@
 'use strict';
+// Lock the board in place: only intentionally scrollable areas respond to drags.
+document.addEventListener('touchmove', event => {
+  const target = event.target instanceof Element ? event.target : null;
+  if (target?.closest('textarea, input, select, .imported, dialog')) return;
+  event.preventDefault();
+}, { passive: false });
+for (const type of ['gesturestart', 'gesturechange']) {
+  document.addEventListener(type, event => event.preventDefault());
+}
 const $ = id => document.getElementById(id);
 const message = new Message();
 const synth = window.speechSynthesis;

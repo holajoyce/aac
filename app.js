@@ -1,13 +1,27 @@
 'use strict';
-// Lock the board in place: only intentionally scrollable areas respond to drags.
-document.addEventListener('touchmove', event => {
-  const target = event.target instanceof Element ? event.target : null;
-  if (target?.closest('textarea, input, select, .imported, dialog')) return;
-  event.preventDefault();
-}, { passive: false });
-for (const type of ['gesturestart', 'gesturechange']) {
+// Lock the board in place: only areas that can actually scroll respond to drags.
+function canScroll(node) {
+  if (!(node instanceof Element)) return false;
+  for (let el = node; el && el !== document.documentElement; el = el.parentElement) {
+    const style = getComputedStyle(el);
+    const scrollY = /auto|scroll/.test(style.overflowY) && el.scrollHeight > el.clientHeight + 1;
+    const scrollX = /auto|scroll/.test(style.overflowX) && el.scrollWidth > el.clientWidth + 1;
+    if (scrollY || scrollX) return true;
+  }
+  return false;
+}
+function blockDrag(event) {
+  if (event.touches?.length > 1 || !canScroll(event.target)) event.preventDefault();
+}
+document.addEventListener('touchmove', blockDrag, { capture: true, passive: false });
+window.addEventListener('touchmove', blockDrag, { capture: true, passive: false });
+document.addEventListener('wheel', event => {
+  if (!event.ctrlKey && !canScroll(event.target)) event.preventDefault();
+}, { capture: true, passive: false });
+for (const type of ['gesturestart', 'gesturechange', 'gestureend']) {
   document.addEventListener(type, event => event.preventDefault());
 }
+document.addEventListener('dragstart', event => event.preventDefault());
 const $ = id => document.getElementById(id);
 const message = new Message();
 const synth = window.speechSynthesis;
@@ -538,6 +552,7 @@ function offlineStatus(ready) {
   wakeStatus($('wakeStatus').textContent);
 }
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready)
+  navigator.serviceWorker.addEventListener('controllerchange', () => location.reload());
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(() => navigator.serviceWorker.ready)
     .then(() => offlineStatus(true)).catch(() => offlineStatus(false));
 } else offlineStatus(false);

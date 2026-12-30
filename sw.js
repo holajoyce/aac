@@ -1,5 +1,5 @@
 const prefix = `pip:${self.registration.scope}:`;
-const cacheName = prefix + '25';
+const cacheName = prefix + '26';
 const assets = ['./', 'index.html', 'style.css', 'app.js', 'obf.js', 'fflate.js', 'board.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'tiles.json', 'tiles-es-MX.json', 'tiles-zh-HK.json'];
 self.addEventListener('install', event => {
@@ -8,7 +8,8 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys
     .filter(key => key.startsWith(prefix) && key !== cacheName)
-    .map(key => caches.delete(key)))));
+    .map(key => caches.delete(key))))
+    .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
